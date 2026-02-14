@@ -1,0 +1,91 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "uxmaltech/uxmal-skeleton-app",
+    "type": "project",
+    "description": "The skeleton application for the Laravel framework.",
+    "keywords": [
+        "laravel",
+        "framework"
+    ],
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0",
+        "laravel/tinker": "^2.10",
+        "uxmaltech/core": "dev-development as dev-main",
+        "uxmaltech/backoffice-ui": "dev-development as dev-main",
+        "uxmaltech/backend-cbq": "dev-development as dev-main"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.24",
+        "laravel/pail": "^1.2.3",
+        "laravel/pint": "^1.25.1",
+        "laravel/sail": "^1.46.0",
+        "mockery/mockery": "^1.6.12",
+        "nunomaduro/collision": "^8.8.2",
+        "pestphp/pest": "^3.8.4",
+        "pestphp/pest-plugin-laravel": "^3.2.0"
+    },
+    "repositories": {
+        "uxmaltech/core": {
+            "type": "vcs",
+            "url": "git@github.com:uxmaltech/core.git"
+        },
+        "uxmaltech/backoffice-ui": {
+            "type": "vcs",
+            "url": "git@github.com:uxmaltech/backoffice-ui.git"
+        },
+        "uxmaltech/backend-cbq": {
+            "type": "vcs",
+            "url": "git@github.com:uxmaltech/backend-cbq.git"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-update-cmd": [
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+        ],
+        "post-create-project-cmd": [
+            "@set-laravel-major",
+            "App\\Scripts\\PostCreateProjectArguments::handle"
+        ],
+        "set-laravel-major": [
+            "php -r '$m = getenv(\"LARAVEL_MAJOR\") ?? \"\"; if ($m) { passthru(\"composer require laravel/framework:^{$m}.0 --no-interaction --update-with-all-dependencies\"); } else { echo \"LARAVEL_MAJOR not set; keeping default framework constraint.\\n\"; }'"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true,
+            "tbachert/spi": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "requires": {
+        "laravel/framework": "^12.0"
+    }
+}

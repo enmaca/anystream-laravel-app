@@ -1,0 +1,12 @@
+{
+    frankenphp
+    order php_server before file_server
+    debug
+}
+
+:8000 {
+    root * /app/public
+    encode zstd br gzip
+    php_server
+    file_server
+}
